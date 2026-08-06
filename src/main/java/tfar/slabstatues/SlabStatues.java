@@ -23,6 +23,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
 import java.util.Collection;
 
 public class SlabStatues implements ModInitializer, UseEntityCallback {
@@ -39,6 +40,11 @@ public class SlabStatues implements ModInitializer, UseEntityCallback {
         // However, some things (like resources) may still be uninitialized.
         // Proceed with mild caution.
         UseEntityCallback.EVENT.register(this);
+        /*try {
+            WScratchpad.main();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }*/
     }
 
     public static Identifier id(String path) {
@@ -51,7 +57,10 @@ public class SlabStatues implements ModInitializer, UseEntityCallback {
             BlockState blockState = armorStand.getBlockStateOn();
             if (blockState.is(BlockTags.SLABS)) {
                 ItemStack stack = player.getItemInHand(hand);
-                if (stack.getItem() == Items.CREEPER_HEAD) {
+                if (stack.getItem() == Items.WITHER_SKELETON_SKULL) {
+                    StatueMap.spawnStatueMob(player,level,stack,armorStand,EntityTypes.WITHER_SKELETON);
+                    return InteractionResult.SUCCESS;
+                } else if (stack.getItem() == Items.CREEPER_HEAD) {
                     StatueMap.spawnStatueMob(player,level,stack,armorStand,EntityTypes.CREEPER);
                     return InteractionResult.SUCCESS;
                 } else if (stack.getItem() == Items.PIGLIN_HEAD) {
