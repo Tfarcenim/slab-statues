@@ -1067,7 +1067,7 @@ public class StatueMap {
         if (!level.isClientSide()) {
             ServerLevel serverLevel = (ServerLevel)level;
             T mob = type.create(level,EntitySpawnReason.SPAWN_ITEM_USE);
-
+            DataAttachments.setSkullItem(mob,stack.copyWithCount(1));
             mob.setNoAi(true);
             mob.setInvulnerable(true);
             mob.setPersistenceRequired();
